@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  postgres-customers:
+    image: postgres:15-alpine
+    container_name: postgres-customers-db
+    environment:
+      POSTGRES_DB: customersdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-customers-data:/var/lib/postgresql/data
+    networks:
+      - customer-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  customer-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: customer-service-app
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-customers:5432/customersdb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      LOGGING_LEVEL_COM_COMPANY_CUSTOMER: DEBUG
+    depends_on:
+      postgres-customers:
+        condition: service_healthy
+    networks:
+      - customer-network
+    restart: unless-stopped
+
+volumes:
+  postgres-customers-data:
+    driver: local
+
+networks:
+  customer-network:
+    driver: bridge
+

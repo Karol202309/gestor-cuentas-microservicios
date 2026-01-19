@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  accounts-service:
+    build: .
+    container_name: accounts-microservice
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - microservices-network
+
+networks:
+  microservices-network:
+    driver: bridge
+
+
+

@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "Accounts Microservice - Complete Collection",
+    "description": "Complete collection for testing accounts microservice with all use cases",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "Create Account - Jose Lema Corriente",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "http://localhost:8081/api/v1/accounts",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"585545\",\n  \"accountType\": \"CHECKING\",\n  \"initialBalance\": 1000.00,\n  \"status\": true,\n  \"customerId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Accounts",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/api/v1/accounts"
+          }
+        },
+        {
+          "name": "Get Account by ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/api/v1/accounts/1"
+          }
+        },
+        {
+          "name": "Get Accounts by Customer",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/api/v1/accounts/customer/1"
+          }
+        },
+        {
+          "name": "Update Account",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "http://localhost:8081/api/v1/accounts/1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"585545\",\n  \"accountType\": \"CHECKING\",\n  \"initialBalance\": 1000.00,\n  \"status\": false,\n  \"customerId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Account",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8081/api/v1/accounts/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Movements",
+      "item": [
+        {
+          "name": "Movement - Retiro 575 (Cuenta 478758)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "http://localhost:8081/api/v1/movements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"movementType\": \"DEBIT\",\n  \"amount\": 575.00,\n  \"accountId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Movement - Deposito 600 (Cuenta 225487)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "http://localhost:8081/api/v1/movements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"movementType\": \"CREDIT\",\n  \"amount\": 600.00,\n  \"accountId\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "Movement - Deposito 150 (Cuenta 495878)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "http://localhost:8081/api/v1/movements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"movementType\": \"CREDIT\",\n  \"amount\": 150.00,\n  \"accountId\": 3\n}"
+            }
+          }
+        },
+        {
+          "name": "Movement - Retiro 540 (Cuenta 496825)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "http://localhost:8081/api/v1/movements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"movementType\": \"DEBIT\",\n  \"amount\": 540.00,\n  \"accountId\": 4\n}"
+            }
+          }
+        },
+        {
+          "name": "Movement - Saldo Insuficiente (Test)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "url": "http://localhost:8081/api/v1/movements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"movementType\": \"DEBIT\",\n  \"amount\": 10000.00,\n  \"accountId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Movements by Account",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/api/v1/movements/account/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Report - Marianela Montalvo",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/api/v1/reports/2?startDate=2022-02-01T00:00:00&endDate=2022-02-28T23:59:59"
+          }
+        },
+        {
+          "name": "Report - All Year 2022",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/api/v1/reports/1?startDate=2022-01-01T00:00:00&endDate=2022-12-31T23:59:59"
+          }
+        }
+      ]
+    }
+  ]
+}
+

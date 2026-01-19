@@ -1,0 +1,18 @@
+# IDEs
+**/.idea/
+**/*.iml
+**/.vscode/
+
+# Maven / Java build
+**/target/
+**/*.class
+**/*.jar
+
+# Logs
+**/logs/
+**/*.log
+**/*.gz
+
+# OS
+.DS_Store
+Thumbs.db
